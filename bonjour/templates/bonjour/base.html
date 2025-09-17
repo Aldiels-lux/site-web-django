@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ave Business Consulting Sarl - Construction en MBUJIMAYI{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more specific styling */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        .chatbot-container {
+            transition: all 0.3s ease;
+        }
+        .chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+        }
+        .admin-login-form {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/50" alt="Logo Ave Business Consulting" class="h-10 mr-3">
+                <h1 class="text-xl font-bold text-blue-800">AVE Business Consulting Sarl</h1>
+            </div>
+
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium">Accueil</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">À propos</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium">Services</a>
+                <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium">Projets</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <button id="adminLoginBtn" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                    <i class="fas fa-lock mr-2"></i>Admin
+                </button>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium">Accueil</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">À propos</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium">Services</a>
+                <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium">Projets</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                <button id="adminLoginBtnMobile" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-2">
+                    <i class="fas fa-lock mr-2"></i>Admin
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <script src="{% static 'bonjour/js/chatbot.js' %}"></script>
+ 
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AVE Business Consulting Sarl</h3>
+                    <p class="mb-4">Entreprise de construction leader à Mbujimayi depuis 2016, spécialisée dans les projets résidentiels, commerciaux et institutionnels.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-blue-300 transition">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-blue-300 transition">À propos</a></li>
+                        <li><a href="#services" class="hover:text-blue-300 transition">Services</a></li>
+                        <li><a href="#projects" class="hover:text-blue-300 transition">Projets</a></li>
+                        <li><a href="#contact" class="hover:text-blue-300 transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Nos services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-300 transition">Construction de bâtiments</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Architecture et design</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Rénovation et réhabilitation</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Travaux publics</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Conseil en construction</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="mb-4">Abonnez-vous à notre newsletter pour recevoir nos dernières actualités et offres.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-blue-800 hover:bg-blue-700 px-4 py-2 rounded-r">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-blue-800 mt-12 pt-8 text-center">
+                <p>© 2023 AVE Business Consulting Sarl. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

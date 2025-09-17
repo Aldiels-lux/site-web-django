@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ave Business Consulting Sarl - Construction en MBUJIMAYI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom CSS for elements that need more specific styling */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .project-overlay {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-container {
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-messages {
+            height: 300px;
+            overflow-y: auto;
+        }
+        
+        .admin-login-form {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="https://via.placeholder.com/50" alt="Logo Ave Business Consulting" class="h-10 mr-3">
+                <h1 class="text-xl font-bold text-blue-800">AVE Business Consulting Sarl</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium">Accueil</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">À propos</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium">Services</a>
+                <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium">Projets</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+            </nav>
+            
+            <div class="hidden md:block">
+                <button id="adminLoginBtn" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                    <i class="fas fa-lock mr-2"></i>Admin
+                </button>
+            </div>
+            
+            <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="text-blue-800 hover:text-blue-600 font-medium">Accueil</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600 font-medium">À propos</a>
+                <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium">Services</a>
+                <a href="#projects" class="text-gray-700 hover:text-blue-600 font-medium">Projets</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Contact</a>
+                <button id="adminLoginBtnMobile" class="bg-blue-800 text-white px-4 py-2 rounded hover:bg-blue-700 transition mt-2">
+                    <i class="fas fa-lock mr-2"></i>Admin
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center pt-16">
+        <div class="container mx-auto px-4 text-white">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Construisons l'avenir ensemble</h1>
+                <p class="text-xl mb-8">Expertise en construction depuis 2016 à Mbujimayi. Réalisation de projets d'exception comme la Paroisse Universitaire Notre Dame de l'Espérance PUNDE.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="bg-blue-800 hover:bg-blue-700 text-white px-6 py-3 rounded font-medium transition">Contactez-nous</a>
+                    <a href="#projects" class="bg-white hover:bg-gray-100 text-blue-800 px-6 py-3 rounded font-medium transition">Nos projets</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">À propos de nous</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <img src="https://via.placeholder.com/600x400" alt="Équipe Ave Business Consulting" class="rounded-lg shadow-xl w-full">
+                </div>
+                
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Notre histoire</h3>
+                    <p class="text-gray-600 mb-4">Fondée en 2016 à Mbujimayi, Ave Business Consulting Sarl s'est rapidement imposée comme un acteur majeur dans le secteur de la construction dans la région du Kasaï Oriental.</p>
+                    <p class="text-gray-600 mb-6">Nous avons notamment réalisé des projets prestigieux comme la Paroisse Universitaire Notre Dame de l'Espérance PUNDE et la Résidence Officielle de l'Abbé Blaise Kanda.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-hard-hat text-blue-800 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Expertise technique</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-users text-blue-800 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Équipe qualifiée</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-medal text-blue-800 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Qualité garantie</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="bg-blue-100 p-3 rounded-full mr-3">
+                                <i class="fas fa-clock text-blue-800 text-xl"></i>
+                            </div>
+                            <span class="font-medium">Respect des délais</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center">
+                        <img src="https://via.placeholder.com/60" alt="Signature" class="mr-4">
+                        <div>
+                            <p class="font-bold">Directeur Général</p>
+                            <p class="text-sm text-gray-500">Ave Business Consulting Sarl</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Nos Services</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-building text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Construction de bâtiments</h3>
+                    <p class="text-gray-600">Conception et réalisation de bâtiments résidentiels, commerciaux et institutionnels selon les normes en vigueur.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-drafting-compass text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Architecture et design</h3>
+                    <p class="text-gray-600">Services complets d'architecture incluant conception, plans détaillés et supervision de chantier.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-tools text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rénovation et réhabilitation</h3>
+                    <p class="text-gray-600">Transformation et modernisation de structures existantes pour améliorer fonctionnalité et esthétique.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-road text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Travaux publics</h3>
+                    <p class="text-gray-600">Réalisation d'infrastructures routières, réseaux d'assainissement et autres travaux d'utilité publique.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Conseil en construction</h3>
+                    <p class="text-gray-600">Expertise et accompagnement pour la planification, le financement et la gestion de projets immobiliers.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white p-8 rounded-lg shadow-md hover:shadow-xl transition">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-home text-blue-800 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Gestion immobilière</h3>
+                    <p class="text-gray-600">Services complets de gestion de propriétés incluant location, entretien et administration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Nos Projets Réalisés</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Paroisse Universitaire" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Paroisse Universitaire Notre Dame de l'Espérance PUNDE</h3>
+                        <p class="text-sm mb-4">Construction complète de la paroisse universitaire à Mbujimayi.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Résidence Abbé Blaise Kanda" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Résidence Officielle de l'Abbé Blaise Kanda</h3>
+                        <p class="text-sm mb-4">Construction de la résidence officielle avec des finitions haut de gamme.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Complexe Commercial" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Complexe Commercial Mbujimayi</h3>
+                        <p class="text-sm mb-4">Espace commercial moderne avec 20 boutiques et espaces communs.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Résidence Étudiante" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Résidence Universitaire</h3>
+                        <p class="text-sm mb-4">Bâtiment de 50 chambres pour étudiants avec espaces communs.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Centre de Santé" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Centre de Santé Communautaire</h3>
+                        <p class="text-sm mb-4">Infrastructure médicale moderne avec 5 consultations et salle d'hospitalisation.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card relative rounded-lg overflow-hidden shadow-md">
+                    <img src="https://via.placeholder.com/600x400" alt="Villas Résidentielles" class="w-full h-64 object-cover">
+                    <div class="project-overlay absolute inset-0 bg-blue-900 bg-opacity-80 flex flex-col justify-center items-center p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Ensemble de Villas Résidentielles</h3>
+                        <p class="text-sm mb-4">10 villas haut de gamme avec espaces verts et sécurité intégrée.</p>
+                        <a href="#" class="border border-white px-4 py-2 rounded hover:bg-white hover:text-blue-900 transition">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-blue-800 hover:bg-blue-700 text-white px-6 py-3 rounded font-medium transition">
+                    Voir tous nos projets <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Témoignages</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="owl-carousel owl-theme">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://via.placeholder.com/60" alt="Client" class="rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Abbé Blaise Kanda</h4>
+                            <p class="text-gray-500">Client</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Ave Business Consulting a réalisé ma résidence officielle avec un professionnalisme remarquable. Le respect des délais et la qualité des finitions ont dépassé mes attentes."</p>
+                    <div class="flex mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://via.placeholder.com/60" alt="Client" class="rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Dr. Jean Mbuyi</h4>
+                            <p class="text-gray-500">Directeur Université</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"La construction de la paroisse universitaire par Ave Business Consulting a été un modèle d'efficacité. Leur équipe a su comprendre nos besoins spécifiques et les traduire en réalité."</p>
+                    <div class="flex mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="flex items-center mb-6">
+                        <img src="https://via.placeholder.com/60" alt="Client" class="rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Mme. Thérèse Kabongo</h4>
+                            <p class="text-gray-500">Propriétaire boutique</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Le complexe commercial où se trouve ma boutique est parfaitement conçu. La circulation des clients est fluide et les espaces sont bien pensés. Je recommande vivement Ave Business Consulting."</p>
+                    <div class="flex mt-4 text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4">Contactez-nous</h2>
+                <div class="w-20 h-1 bg-blue-600 mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col lg:flex-row gap-12">
+                <div class="lg:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Informations de contact</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-800"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Adresse</h4>
+                                <p class="text-gray-600">Avenue Lumumba No. 123, Mbujimayi, Kasaï Oriental, RD Congo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-blue-800"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Téléphone</h4>
+                                <p class="text-gray-600">+243 81 234 5678</p>
+                                <p class="text-gray-600">+243 82 345 6789</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-blue-800"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Email</h4>
+                                <p class="text-gray-600">info@avebusinessconsulting.cd</p>
+                                <p class="text-gray-600">commercial@avebusinessconsulting.cd</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-blue-800"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Heures d'ouverture</h4>
+                                <p class="text-gray-600">Lundi - Vendredi: 8h00 - 17h00</p>
+                                <p class="text-gray-600">Samedi: 9h00 - 13h00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold text-gray-800 mb-4">Suivez-nous</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-blue-800 text-white p-3 rounded-full hover:bg-blue-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-blue-400 text-white p-3 rounded-full hover:bg-blue-500 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="bg-pink-600 text-white p-3 rounded-full hover:bg-pink-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Envoyez-nous un message</h3>
+                    
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-1">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="subject" class="block text-gray-700 font-medium mb-1">Sujet</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 font-medium mb-1">Message</label>
+                            <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-blue-800 hover:bg-blue-700 text-white px-6 py-3 rounded font-medium transition w-full">
+                            Envoyer le message <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <div class="h-96 w-full">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.634234393156!2d23.59631431475394!3d-6.136999995544412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMDgnMTMuMiJTIDIzwrAzNSc1NS4xIkU!5e0!3m2!1sen!2scd!4v1620000000000!5m2!1sen!2scd" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">AVE Business Consulting Sarl</h3>
+                    <p class="mb-4">Entreprise de construction leader à Mbujimayi depuis 2016, spécialisée dans les projets résidentiels, commerciaux et institutionnels.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-blue-300 transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-blue-300 transition">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-blue-300 transition">À propos</a></li>
+                        <li><a href="#services" class="hover:text-blue-300 transition">Services</a></li>
+                        <li><a href="#projects" class="hover:text-blue-300 transition">Projets</a></li>
+                        <li><a href="#contact" class="hover:text-blue-300 transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Nos services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-300 transition">Construction de bâtiments</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Architecture et design</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Rénovation et réhabilitation</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Travaux publics</a></li>
+                        <li><a href="#" class="hover:text-blue-300 transition">Conseil en construction</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Newsletter</h4>
+                    <p class="mb-4">Abonnez-vous à notre newsletter pour recevoir nos dernières actualités et offres.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-blue-800 hover:bg-blue-700 px-4 py-2 rounded-r">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-12 pt-8 text-center">
+                <p>&copy; 2023 AVE Business Consulting Sarl. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Button -->
+    <div id="chatbotBtn" class="fixed bottom-6 right-6 bg-blue-800 text-white p-4 rounded-full shadow-lg cursor-pointer hover:bg-blue-700 transition">
+        <i class="fas fa-comments text-xl"></i>
+    </div>
+
+    <!-- Chatbot Container -->
+    <div id="chatbotContainer" class="hidden fixed bottom-20 right-6 w-80 bg-white rounded-lg shadow-xl overflow-hidden">
+        <div class="bg-blue-800 text-white p-4 flex justify-between items-center">
+            <h3 class="font-bold">Assistant AVE</h3>
+            <button id="closeChatbot" class="text-white hover:text-gray-200">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chatbot-messages p-4 bg-gray-50">
+            <div class="mb-4">
+                <div class="bg-blue-100 text-gray-800 rounded-lg p-3 max-w-xs inline-block">
+                    Bonjour! Je suis l'assistant virtuel d'AVE Business Consulting. Comment puis-je vous aider aujourd'hui?
+                </div>
+            </div>
+        </div>
+        
+        <div class="p-4 border-t border-gray-200">
+            <div class="flex">
+                <input type="text" id="chatbotInput" placeholder="Tapez votre message..." class="flex-grow px-4 py-2 border border-gray-300 rounded-l focus:outline-none focus:ring-1 focus:ring-blue-500">
+                <button id="sendChatbotMsg" class="bg-blue-800 text-white px-4 py-2 rounded-r hover:bg-blue-700 transition">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="admin-login-form bg-white rounded-lg shadow-xl w-full max-w-md mx-4">
+            <div class="bg-blue-800 text-white p-6 rounded-t-lg flex justify-between items-center">
+                <h3 class="text-xl font-bold">Connexion Administrateur</h3>
+                <button id="closeAdminModal" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <form id="adminLoginForm">
+                    <div class="mb-4">
+                        <label for="adminUsername" class="block text-gray-700 font-medium mb-2">Nom d'utilisateur</label>
+                        <input type="text" id="adminUsername" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label for="adminPassword" class="block text-gray-700 font-medium mb-2">Mot de passe</label>
+                        <input type="password" id="adminPassword" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-blue-800 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded transition">
+                        Se connecter <i class="fas fa-sign-in-alt ml-2"></i>
+                    </button>
+                </form>
+                
+                <div id="adminLoginError" class="hidden mt-4 p-3 bg-red-100 text-red-700 rounded"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (hidden by default) -->
+    <div id="adminDashboard" class="hidden fixed inset-0 bg-gray-100 z-50 overflow-auto">
+        <!-- Admin Header -->
+        <header class="bg-blue-900 text-white shadow-md">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center">
+                    <img src="https://via.placeholder.com/40" alt="Logo Admin" class="h-8 mr-3">
+                    <h1 class="text-lg font-bold">AVE Business Consulting - Admin</h1>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2">
+                            <i class="fas fa-bell"></i>
+                            <span class="bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                        </button>
+                        <div class="hidden group-hover:block absolute right-0 mt-2 w-64 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Nouveau message</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Projet approuvé</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Rapport disponible</a>
+                        </div>
+                    </div>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2">
+                            <img src="https://via.placeholder.com/30" alt="Admin" class="rounded-full">
+                            <span>Admin</span>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50">
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profil</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Paramètres</a>
+                            <button id="adminLogoutBtn" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Déconnexion</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Admin Main Content -->
+        <div class="flex">
+            <!-- Sidebar -->
+            <aside class="w-64 bg-white shadow-md h-screen sticky top-0">
+                <div class="p-4">
+                    <nav>
+                        <div class="mb-8">
+                            <h3 class="text-xs uppercase text-gray-500 font-bold mb-4">Tableau de bord</h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-blue-800 font-medium p-2 rounded bg-blue-50">
+                                        <i class="fas fa-tachometer-alt w-5"></i>
+                                        <span>Tableau de bord</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h3 class="text-xs uppercase text-gray-500 font-bold mb-4">Gestion</h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-building w-5"></i>
+                                        <span>Projets</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-users w-5"></i>
+                                        <span>Clients</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-hard-hat w-5"></i>
+                                        <span>Travailleurs</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-truck w-5"></i>
+                                        <span>Logistique</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h3 class="text-xs uppercase text-gray-500 font-bold mb-4">Finances</h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-money-bill-wave w-5"></i>
+                                        <span>Transactions</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-chart-line w-5"></i>
+                                        <span>Rapports</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-file-invoice-dollar w-5"></i>
+                                        <span>Factures</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <h3 class="text-xs uppercase text-gray-500 font-bold mb-4">Administration</h3>
+                            <ul class="space-y-2">
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-user-shield w-5"></i>
+                                        <span>Utilisateurs</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#" class="flex items-center space-x-2 text-gray-700 hover:text-blue-800 hover:bg-blue-50 p-2 rounded">
+                                        <i class="fas fa-cog w-5"></i>
+                                        <span>Paramètres</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="flex-1 p-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Tableau de bord</h2>
+                
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Projets en cours</p>
+                                <h3 class="text-2xl font-bold mt-2">12</h3>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-full">
+                                <i class="fas fa-hard-hat text-blue-800"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-green-500 text-sm font-medium"><i class="fas fa-arrow-up mr-1"></i> 2 nouveaux</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Clients actifs</p>
+                                <h3 class="text-2xl font-bold mt-2">24</h3>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-full">
+                                <i class="fas fa-users text-green-800"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-green-500 text-sm font-medium"><i class="fas fa-arrow-up mr-1"></i> 3 nouveaux</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Revenus ce mois</p>
+                                <h3 class="text-2xl font-bold mt-2">$45,230</h3>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <i class="fas fa-dollar-sign text-purple-800"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-green-500 text-sm font-medium"><i class="fas fa-arrow-up mr-1"></i> 12%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-gray-500">Tâches en attente</p>
+                                <h3 class="text-2xl font-bold mt-2">7</h3>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-full">
+                                <i class="fas fa-tasks text-yellow-800"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <span class="text-red-500 text-sm font-medium"><i class="fas fa-arrow-down mr-1"></i> 2 en retard</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Projects -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-gray-800">Projets récents</h3>
+                        <a href="#" class="text-blue-800 hover:text-blue-600 text-sm font-medium">Voir tout</a>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Projet</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Client</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Échéance</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium text-gray-900">Résidence VIP</div>
+                                        <div class="text-gray-500">MBJ-2023-001</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-gray-900">M. Tshibangu</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">En cours</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-gray-500">15/12/2023</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-blue-800 hover:text-blue-600 mr-3"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="text-blue-800 hover:text-blue-600"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium text-gray-900">Complexe Commercial</div>
+                                        <div class="text-gray-500">MBJ-2023-002</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-gray-900">Groupe Kabila</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Planification</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-gray-500">01/03/2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-blue-800 hover:text-blue-600 mr-3"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="text-blue-800 hover:text-blue-600"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="font-medium text-gray-900">Centre de Santé</div>
+                                        <div class="text-gray-500">MBJ-2023-003</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-gray-900">Ministère de la Santé</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">Approuvé</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-gray-500">15/01/2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                        <a href="#" class="text-blue-800 hover:text-blue-600 mr-3"><i class="fas fa-eye"></i></a>
+                                        <a href="#" class="text-blue-800 hover:text-blue-600"><i class="fas fa-edit"></i></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-gray-800">Transactions récentes</h3>
+                        <a href="#" class="text-blue-800 hover:text-blue-600 text-sm font-medium">Voir tout</a>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded">
+                            <div class="flex items-center">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-arrow-down text-green-800"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Paiement client</p>
+                                    <p class="text-sm text-gray-500">M. Tshibangu - Résidence VIP</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-medium text-green-600">+ $12,500</p>
+                                <p class="text-sm text-gray-500">12 Nov 2023</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded">
+                            <div class="flex items-center">
+                                <div class="bg-red-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-arrow-up text-red-800"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Achat matériel</p>
+                                    <p class="text-sm text-gray-500">Ciment et ferraille</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-medium text-red-600">- $3,250</p>
+                                <p class="text-sm text-gray-500">10 Nov 2023</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-3 hover:bg-gray-50 rounded">
+                            <div class="flex items-center">
+                                <div class="bg-green-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-arrow-down text-green-800"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Paiement client</p>
+                                    <p class="text-sm text-gray-500">Groupe Kabila - Acompte</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-medium text-green-600">+ $8,000</p>
+                                <p class="text-sm text-gray-500">05 Nov 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Chatbot toggle
+        const chatbotBtn = document.getElementById('chatbotBtn');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const closeChatbot = document.getElementById('closeChatbot');
+        
+        chatbotBtn.addEventListener('click', () => {
+            chatbotContainer.classList.toggle('hidden');
+        });
+        
+        closeChatbot.addEventListener('click', () => {
+            chatbotContainer.classList.add('hidden');
+        });
+        
+        // Chatbot functionality
+        const chatbotMessages = document.querySelector('.chatbot-messages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const sendChatbotMsg = document.getElementById('sendChatbotMsg');
+        
+        sendChatbotMsg.addEventListener('click', sendMessage);
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                // Add user message
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+                
+                // Simulate bot response after a delay
+                setTimeout(() => {
+                    const botResponse = getBotResponse(message);
+                    addMessage(botResponse, 'bot');
+                }, 1000);
+            }
+        }
+        
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('mb-4');
+            
+            if (sender === 'user') {
+                messageDiv.classList.add('text-right');
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-800 text-white rounded-lg p-3 inline-block max-w-xs">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bg-blue-100 text-gray-800 rounded-lg p-3 inline-block max-w-xs">
+                        ${text}
+                    </div>
+                `;
+            }
+            
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+        
+        function getBotResponse(message) {
+            const lowerMsg = message.toLowerCase();
+            
+            if (lowerMsg.includes('bonjour') || lowerMsg.includes('salut') || lowerMsg.includes('hello')) {
+                return "Bonjour! Comment puis-je vous aider concernant AVE Business Consulting?";
+            } else if (lowerMsg.includes('service') || lowerMsg.includes('services')) {
+                return "Nous offrons des services de construction, architecture, rénovation, travaux publics, conseil en construction et gestion immobilière. Lequel vous intéresse?";
+            } else if (lowerMsg.includes('projet') || lowerMsg.includes('projets')) {
+                return "Nous avons réalisé plusieurs projets dont la Paroisse Universitaire Notre Dame de l'Espérance PUNDE et la Résidence Officielle de l'Abbé Blaise Kanda. Voulez-vous plus de détails sur un projet spécifique?";
+            } else if (lowerMsg.includes('contact') || lowerMsg.includes('contacter') || lowerMsg.includes('adresse')) {
+                return "Vous pouvez nous contacter au +243 81 234 5678 ou par email à info@avebusinessconsulting.cd. Notre adresse est Avenue Lumumba No. 123, Mbujimayi.";
+            } else if (lowerMsg.includes('heure') || lowerMsg.includes('ouvert')) {
+                return "Nos heures d'ouverture sont du Lundi au Vendredi de 8h00 à 17h00, et le Samedi de 9h00 à 13h00.";
+            } else if (lowerMsg.includes('merci') || lowerMsg.includes('remercie')) {
+                return "Je vous en prie! N'hésitez pas si vous avez d'autres questions.";
+            } else {
+                return "Je ne suis pas sûr de comprendre. Pourriez-vous reformuler votre question? Vous pouvez aussi poser des questions sur nos services, projets ou coordonnées.";
+            }
+        }
+        
+        // Admin login modal
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const adminLoginBtnMobile = document.getElementById('adminLoginBtnMobile');
+        const adminLoginModal = document.getElementById('adminLoginModal');
+        const closeAdminModal = document.getElementById('closeAdminModal');
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminLoginError = document.getElementById('adminLoginError');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+        
+        adminLoginBtn.addEventListener('click', () => {
+            adminLoginModal.classList.remove('hidden');
+        });
+        
+        adminLoginBtnMobile.addEventListener('click', () => {
+            adminLoginModal.classList.remove('hidden');
+            mobileMenu.classList.add('hidden');
+        });
+        
+        closeAdminModal.addEventListener('click', () => {
+            adminLoginModal.classList.add('hidden');
+        });
+        
+        adminLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple validation (in a real app, this would be a secure server-side check)
+            if (username === 'admin' && password === 'admin123') {
+                adminLoginModal.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                adminLoginError.textContent = "Nom d'utilisateur ou mot de passe incorrect";
+                adminLoginError.classList.remove('hidden');
+            }
+        });
+        
+        adminLogoutBtn.addEventListener('click', () => {
+            adminDashboard.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === adminLoginModal) {
+                adminLoginModal.classList.add('hidden');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // Initialize Owl Carousel for testimonials
+        document.addEventListener('DOMContentLoaded', function() {
+            // This would initialize Owl Carousel if the library was included
+            // $('.owl-carousel').owlCarousel({
+            //     loop: true,
+            //     margin: 10,
+            //     responsive: {
+            //         0: { items: 1 },
+            //         768: { items: 2 },
+            //         1024: { items: 3 }
+            //     }
+            // });
+            
+            // For demo purposes, we'll just log that carousel would be initialized
+            console.log('Owl Carousel would be initialized here if the library was included');
+        });
+    </script>
+</body>
+</html>
